@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioDNN | Heart Health Analytics</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">♥</div><div><b>CardioDNN</b><small>Deep Learning Health Suite</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-view="predict">⌂ <span>Heart Prediction</span></button>
+    <button class="nav" data-view="analytics">▥ <span>Model Analytics</span></button>
+    <div class="side-note"><span class="pulse"></span> DNN ENGINE <b>READY</b></div>
+    <div class="sidebar-bottom"><div class="avatar">AI</div><div><b>Student Project</b><small>Educational prototype</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">AI-POWERED HEALTH ANALYTICS</div><h1>Heart Disease Prediction</h1></div><div class="status"><span class="pulse"></span> SYSTEM ONLINE</div></header>
+    <section id="predictView">
+      <div class="welcome"><div><div class="eyebrow">DEEP NEURAL NETWORK</div><h2>Patient Health Assessment</h2><p>Enter the patient parameters below to run an educational DNN prediction.</p></div><div class="brain">✚</div></div>
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-head"><div><h3>Patient clinical parameters</h3><p>Complete all fields to generate a prediction</p></div><span class="tag">13 INPUT FEATURES</span></div>
+          <form id="predictionForm">
+            <div class="form-grid">
+              <label>Age <small>Years</small><input name="age" type="number" min="18" max="100" value="52" required></label>
+              <label>Sex <small>0 = Female · 1 = Male</small><select name="sex"><option value="1">Male</option><option value="0">Female</option></select></label>
+              <label>Chest pain type <small>Encoded category (0–3)</small><select name="cp"><option value="0">0 · Typical angina</option><option value="1">1 · Atypical angina</option><option value="2" selected>2 · Non-anginal</option><option value="3">3 · Asymptomatic</option></select></label>
+              <label>Resting blood pressure <small>mm Hg</small><input name="trestbps" type="number" min="70" max="250" value="130" required></label>
+              <label>Serum cholesterol <small>mg/dl</small><input name="chol" type="number" min="80" max="600" value="230" required></label>
+              <label>Fasting blood sugar &gt; 120 <small>0 = No · 1 = Yes</small><select name="fbs"><option value="0">No</option><option value="1">Yes</option></select></label>
+              <label>Resting ECG <small>Encoded category (0–2)</small><select name="restecg"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></label>
+              <label>Maximum heart rate <small>Beats per minute</small><input name="thalach" type="number" min="50" max="250" value="150" required></label>
+              <label>Exercise-induced angina <small>0 = No · 1 = Yes</small><select name="exang"><option value="0">No</option><option value="1">Yes</option></select></label>
+              <label>ST depression (oldpeak) <small>Numeric value</small><input name="oldpeak" type="number" min="0" max="10" step="0.1" value="1.0" required></label>
+              <label>Slope of peak exercise ST <small>Encoded category (0–2)</small><select name="slope"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option></select></label>
+              <label>Number of major vessels (ca) <small>Encoded category (0–3)</small><select name="ca"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+              <label>Thal <small>Encoded category (0–3)</small><select name="thal"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+            </div>
+            <div class="form-actions"><span>All inputs are required</span><button type="submit" id="submitBtn">Run DNN Prediction <b>→</b></button></div>
+          </form>
+        </section>
+        <section class="panel result-panel">
+          <div class="panel-head"><div><h3>Prediction result</h3><p>Model inference output</p></div><span class="tag">LIVE</span></div>
+          <div id="resultEmpty" class="empty-state"><div class="heart">♡</div><h3>Awaiting patient data</h3><p>Complete the clinical parameters and run the model to view the prediction.</p></div>
+          <div id="resultOutput" class="result-output hidden"><div class="result-icon" id="resultIcon">♥</div><div class="eyebrow">DNN MODEL OUTPUT</div><h2 id="resultTitle">Prediction</h2><p id="resultMessage"></p><div class="prob-label"><span>Model score</span><b id="probability">0%</b></div><div class="bar"><div id="probBar"></div></div><div class="disclaimer">This score is a model output from synthetic demonstration data, not a clinical risk estimate.</div></div>
+          <div class="result-footer"><span class="pulse"></span> Neural network inference module</div>
+        </section>
+      </div>
+      <div class="notice">⚠ <b>Educational prototype only.</b> This application is not a medical device and must not be used to diagnose, treat, or make healthcare decisions. Consult a qualified medical professional for health concerns.</div>
+    </section>
+
+    <section id="analyticsView" class="hidden">
+      <div class="welcome"><div><div class="eyebrow">MODEL PERFORMANCE</div><h2>DNN Analytics</h2><p>Evaluation metrics for the included demonstration dataset.</p></div><div class="brain">▥</div></div>
+      <div class="metric-grid"><div class="metric panel"><small>TEST ACCURACY</small><strong id="accuracy">--</strong><span>Held-out demo samples</span></div><div class="metric panel"><small>TEST RECORDS</small><strong id="samples">--</strong><span>20% test split</span></div><div class="metric panel"><small>MODEL TYPE</small><strong>DNN</strong><span>Dense neural network</span></div></div>
+      <div class="panel matrix-panel"><h3>Confusion matrix</h3><p>Rows: actual class · Columns: predicted class</p><div id="matrix" class="matrix"><div>--</div><div>--</div><div>--</div><div>--</div></div><div class="matrix-legend"><span>0 · No indication</span><span>1 · Indication</span></div></div>
+      <div class="notice">Metrics are calculated using synthetic demo records. They do not represent real-world medical performance.</div>
+    </section>
+    <footer>CardioDNN · Academic Mini Project · Deep Learning</footer>
+  </main>
+</div>
+<script src="/script.js"></script>
+</body></html>
